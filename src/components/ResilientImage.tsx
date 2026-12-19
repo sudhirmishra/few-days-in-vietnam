@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Compass } from 'lucide-react';
+import { withBase } from '../utils/url';
 
 interface ResilientImageProps {
   src?: string;
@@ -19,12 +20,13 @@ export default function ResilientImage({
   loading = 'lazy',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(!src);
+  const resolvedSrc = src ? withBase(src) : undefined;
 
   return (
     <div className={containerClassName}>
-      {!hasError && src ? (
+      {!hasError && resolvedSrc ? (
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           loading={loading}
           referrerPolicy="no-referrer"

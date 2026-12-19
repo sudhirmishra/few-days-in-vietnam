@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, PlaneTakeoff } from 'lucide-react';
 import ResilientImage from './ResilientImage';
+import { withBase } from '../utils/url';
 
 export interface ItineraryDayItem {
   id: string;
@@ -178,7 +179,7 @@ export default function ItineraryExplorer({ days }: ItineraryExplorerProps) {
 
                 {item.albumSlug && (
                   <a
-                    href={`/albums/${item.albumSlug}`}
+                    href={withBase(`/albums/${item.albumSlug}`)}
                     className="inline-flex items-center gap-1 font-semibold text-[#0D6E5B] hover:text-[#095445] whitespace-nowrap shrink-0 transition-colors"
                   >
                     <span>Open Photo Album</span>

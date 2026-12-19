@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AlbumsGrid from '../../components/AlbumsGrid';
+import { withBase } from '../../utils/url';
 
 const rawAlbums = await getCollection('albums');
 const albums = rawAlbums
@@ -17,7 +18,7 @@ const totalFrames = albums.reduce((sum, album) => sum + album.photoCount, 0);
 
 <BaseLayout
   activePath="/albums"
-  title="Destination Photo Albums — Vela Vietnam"
+  title="Destination Photo Albums — Velari Vietnam"
   description="Browse curated photo albums from Hanoi, Ha Long Bay, Ninh Binh, Ba Na Hills, Hoi An, and My Khe Beach along our 7-day Vietnam itinerary."
 >
   <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
@@ -54,13 +55,13 @@ const totalFrames = albums.reduce((sum, album) => sum + album.photoCount, 0);
 
       <div class="flex flex-wrap items-center gap-4 shrink-0">
         <a
-          href="/#book"
+          href={withBase('/#book')}
           class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors whitespace-nowrap"
         >
           Reserve Your Spot
         </a>
         <a
-          href="/itinerary"
+          href={withBase('/itinerary')}
           class="inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-[#DCE5E2] border border-white/20 hover:border-white/50 rounded-xl transition-colors whitespace-nowrap"
         >
           View 7-Day Itinerary

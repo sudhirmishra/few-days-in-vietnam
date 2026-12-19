@@ -25,7 +25,7 @@ interface ConfirmedBooking {
   notes: string;
 }
 
-const STORAGE_KEY = 'vela_vietnam_booking_v1';
+const STORAGE_KEY = 'velari_vietnam_booking_v1';
 
 const COUNTRY_CODES = [
   { code: '+91', label: '+91 (IN)' },
@@ -93,8 +93,8 @@ export default function BookingForm() {
       }
     };
 
-    window.addEventListener('vela:select-package', handleSelectPackage);
-    return () => window.removeEventListener('vela:select-package', handleSelectPackage);
+    window.addEventListener('velari:select-package', handleSelectPackage);
+    return () => window.removeEventListener('velari:select-package', handleSelectPackage);
   }, []);
 
   const selectedPackage = TRIP_PACKAGES[packageId];
@@ -166,7 +166,7 @@ export default function BookingForm() {
     if (!confirmation) return;
     const pkg = TRIP_PACKAGES[confirmation.packageId];
     const lines = [
-      'VELA VIETNAM — INSTANT BOOKING CONFIRMATION',
+      'VELARI VIETNAM — INSTANT BOOKING CONFIRMATION',
       '===========================================',
       `Booking Reference : ${confirmation.referenceId}`,
       `Status            : Confirmed (Priority Callback Queued)`,

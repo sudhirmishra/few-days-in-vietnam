@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "order": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "hanoi",
+        "danang"
+      ]
+    },
+    "regionLabel": {
+      "type": "string"
+    },
+    "daysCovered": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "cameraNotes": {
+      "type": "string"
+    },
+    "coverImage": {
+      "type": "string"
+    },
+    "coverAlt": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "src": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "timeOfDay": {
+            "type": "string"
+          },
+          "dayLabel": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "src",
+          "alt",
+          "title",
+          "caption",
+          "location",
+          "timeOfDay",
+          "dayLabel"
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "order",
+    "title",
+    "subtitle",
+    "region",
+    "regionLabel",
+    "daysCovered",
+    "location",
+    "cameraNotes",
+    "coverImage",
+    "coverAlt",
+    "photos"
+  ]
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import ResilientImage from './ResilientImage';
+import { withBase } from '../utils/url';
 
 export interface AlbumSummaryItem {
   slug: string;
@@ -84,7 +85,7 @@ export default function AlbumsGrid({ albums }: AlbumsGridProps) {
               } group flex flex-col justify-between bg-white border border-[#DCE2DF] rounded-2xl overflow-hidden transition-colors duration-150 hover:border-[#B6C5BF]`}
             >
               <a
-                href={`/albums/${album.slug}`}
+                href={withBase(`/albums/${album.slug}`)}
                 className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E5B]"
               >
                 <ResilientImage
@@ -109,7 +110,7 @@ export default function AlbumsGrid({ albums }: AlbumsGridProps) {
 
                   <h2 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-[#11221E]">
                     <a
-                      href={`/albums/${album.slug}`}
+                      href={withBase(`/albums/${album.slug}`)}
                       className="hover:text-[#0D6E5B] transition-colors"
                     >
                       {album.title}
@@ -124,7 +125,7 @@ export default function AlbumsGrid({ albums }: AlbumsGridProps) {
                 <div className="mt-6 pt-4 border-t border-[#E6ECE9] flex items-center justify-between gap-4 text-xs">
                   <span className="text-[#4E5E58] truncate">{album.cameraNotes}</span>
                   <a
-                    href={`/albums/${album.slug}`}
+                    href={withBase(`/albums/${album.slug}`)}
                     className="inline-flex items-center gap-1 font-semibold text-[#0D6E5B] group-hover:text-[#095445] whitespace-nowrap shrink-0"
                   >
                     <span>View Album</span>

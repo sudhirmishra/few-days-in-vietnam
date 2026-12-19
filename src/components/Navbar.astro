@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/url';
+
 interface Props {
   activePath?: '/' | '/itinerary' | '/albums';
 }
@@ -6,10 +8,10 @@ interface Props {
 const { activePath = '/' } = Astro.props;
 
 const navLinks = [
-  { href: '/', label: 'Overview', key: '/' },
-  { href: '/itinerary', label: 'Itinerary', key: '/itinerary' },
-  { href: '/albums', label: 'Albums', key: '/albums' },
-  { href: '/#pricing', label: 'Pricing', key: '/#pricing' },
+  { href: withBase('/'), label: 'Overview', key: '/' },
+  { href: withBase('/itinerary'), label: 'Itinerary', key: '/itinerary' },
+  { href: withBase('/albums'), label: 'Albums', key: '/albums' },
+  { href: withBase('/#pricing'), label: 'Pricing', key: '/#pricing' },
 ];
 ---
 
@@ -17,10 +19,10 @@ const navLinks = [
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
     {/* Zone 1: Single text element wordmark */}
     <a
-      href="/"
+      href={withBase('/')}
       class="font-display text-xl font-semibold tracking-tight text-[#11221E] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E5B]"
     >
-      Vela Vietnam
+      Velari Vietnam
     </a>
 
     {/* Zone 2: 4 concise single-line text navigation links */}
@@ -48,7 +50,7 @@ const navLinks = [
     {/* Zone 3: 1 primary action */}
     <div class="flex items-center gap-3 shrink-0">
       <a
-        href="/#book"
+        href={withBase('/#book')}
         class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#095445] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E5B]"
       >
         Reserve Spot

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AlbumGallery from '../../components/AlbumGallery';
+import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
   const albums = await getCollection('albums');
@@ -29,15 +30,15 @@ const linkedDays = allDays.filter(
 
 <BaseLayout
   activePath="/albums"
-  title={`${album.data.title} — Vela Vietnam Album`}
+  title={`${album.data.title} — Velari Vietnam Album`}
   description={album.data.subtitle}
 >
   <article class="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
     {/* Breadcrumb & Metadata */}
     <nav aria-label="Breadcrumb" class="text-xs font-medium text-[#4E5E58] flex items-center gap-2">
-      <a href="/" class="hover:text-[#11221E] transition-colors">Overview</a>
+      <a href={withBase('/')} class="hover:text-[#11221E] transition-colors">Overview</a>
       <span aria-hidden="true">/</span>
-      <a href="/albums" class="hover:text-[#11221E] transition-colors">Albums</a>
+      <a href={withBase('/albums')} class="hover:text-[#11221E] transition-colors">Albums</a>
       <span aria-hidden="true">/</span>
       <span class="text-[#11221E]">{album.data.title}</span>
     </nav>
@@ -71,7 +72,7 @@ const linkedDays = allDays.filter(
         <p class="text-xs text-[#4E5E58]">{album.data.cameraNotes}</p>
         <div class="mt-4 flex lg:justify-end">
           <a
-            href="/#book"
+            href={withBase('/#book')}
             class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#095445] rounded-lg transition-colors whitespace-nowrap"
           >
             Book This 7-Day Route
@@ -100,7 +101,7 @@ const linkedDays = allDays.filter(
           </h2>
         </div>
         <a
-          href="/itinerary"
+          href={withBase('/itinerary')}
           class="text-sm font-semibold text-[#0D6E5B] hover:text-[#095445] whitespace-nowrap"
         >
           Full 7-Day Schedule &rarr;
@@ -136,12 +137,12 @@ const linkedDays = allDays.filter(
         {
           otherAlbums.map((other) => (
             <a
-              href={`/albums/${other.id}`}
+              href={withBase(`/albums/${other.id}`)}
               class="group block bg-white border border-[#DCE2DF] hover:border-[#B4C4BE] rounded-xl overflow-hidden transition-colors"
             >
               <div class="aspect-[16/10] overflow-hidden bg-[#E5EBE8]">
                 <img
-                  src={other.data.coverImage}
+                  src={withBase(other.data.coverImage)}
                   alt={other.data.coverAlt}
                   loading="lazy"
                   referrerpolicy="no-referrer"

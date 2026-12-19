@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
 
 const rawDays = (await getCollection('itinerary')).sort(
   (a, b) => a.data.day - b.data.day
@@ -16,7 +17,7 @@ const renderedDays = await Promise.all(
 
 <BaseLayout
   activePath="/itinerary"
-  title="7-Day Vietnam Itinerary — Hanoi & Da Nang · Vela Vietnam"
+  title="7-Day Vietnam Itinerary — Hanoi & Da Nang · Velari Vietnam"
   description="Complete 7-day travel itinerary covering Hanoi (Old Quarter, Ha Long Bay, Ninh Binh) and Da Nang (Ba Na Hills, Hoi An, My Khe Beach) at ₹79,000 solo or ₹99,000 couple."
 >
   <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
@@ -44,13 +45,13 @@ const renderedDays = await Promise.all(
         </p>
         <div class="mt-3 flex lg:justify-end gap-3">
           <a
-            href="/#book"
+            href={withBase('/#book')}
             class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#095445] rounded-lg transition-colors whitespace-nowrap"
           >
             Reserve Dates
           </a>
           <a
-            href="/albums"
+            href={withBase('/albums')}
             class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-[#11221E] border border-[#DCE2DF] hover:border-[#11221E] rounded-lg transition-colors whitespace-nowrap"
           >
             Photo Albums
@@ -88,7 +89,7 @@ const renderedDays = await Promise.all(
               {entry.data.coverImage ? (
                 <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#E5EBE8]">
                   <img
-                    src={entry.data.coverImage}
+                    src={withBase(entry.data.coverImage)}
                     alt={entry.data.coverAlt || entry.data.title}
                     loading="lazy"
                     referrerpolicy="no-referrer"
@@ -153,7 +154,7 @@ const renderedDays = await Promise.all(
               {entry.data.albumSlug && (
                 <div class="mt-6 pt-5 border-t border-[#E6ECE9]">
                   <a
-                    href={`/albums/${entry.data.albumSlug}`}
+                    href={withBase(`/albums/${entry.data.albumSlug}`)}
                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D6E5B] hover:text-[#095445] transition-colors"
                   >
                     Inspect Photographs From This Region &rarr;
@@ -179,7 +180,7 @@ const renderedDays = await Promise.all(
         </p>
       </div>
       <a
-        href="/#book"
+        href={withBase('/#book')}
         class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors whitespace-nowrap shrink-0"
       >
         Book Now &amp; Get Instant Confirmation

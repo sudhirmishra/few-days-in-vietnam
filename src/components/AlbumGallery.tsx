@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import ResilientImage from './ResilientImage';
+import { withBase } from '../utils/url';
 
 export interface AlbumPhotoItem {
   id: string;
@@ -138,7 +139,7 @@ export default function AlbumGallery({ albumTitle, photos }: AlbumGalleryProps) 
           {/* Active Image */}
           <div className="max-w-[1160px] w-full mx-auto my-4 flex-1 flex items-center justify-center relative min-h-0">
             <img
-              src={activePhoto.src}
+              src={withBase(activePhoto.src)}
               alt={activePhoto.alt}
               referrerPolicy="no-referrer"
               className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain"
