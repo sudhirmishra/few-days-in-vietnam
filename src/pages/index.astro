@@ -1,0 +1,398 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ItineraryExplorer from '../components/ItineraryExplorer';
+import BookingForm from '../components/BookingForm';
+import {
+  formatINR,
+  INCLUSION_GROUPS,
+  TRAVELER_REVIEWS,
+  TRIP_PACKAGES,
+} from '../data/tripConfig';
+
+const rawItinerary = await getCollection('itinerary');
+const itineraryDays = rawItinerary
+  .sort((a, b) => a.data.day - b.data.day)
+  .map((entry) => ({
+    id: entry.id,
+    ...entry.data,
+  }));
+
+const rawAlbums = await getCollection('albums');
+const albums = rawAlbums
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    slug: entry.id,
+    photoCount: entry.data.photos.length,
+    ...entry.data,
+  }));
+
+const soloPkg = TRIP_PACKAGES.solo;
+const couplePkg = TRIP_PACKAGES.couple;
+---
+
+<BaseLayout
+  activePath="/"
+  title="Vela Vietnam — 7-Day Hanoi & Da Nang Journey"
+  description="7-day curated Vietnam trip covering Hanoi (3 days: City, Ha Long Bay, Ninh Binh) and Da Nang (3 days: Ba Na Hills, Hoi An, My Khe Beach) at ₹79,000 per person or ₹99,000 per couple."
+>
+  {/* Hero Section: Full-Bleed Editorial Focal Frame */}
+  <section class="bg-[#11221E] text-white">
+    <div class="relative overflow-hidden">
+      <div class="relative min-h-[540px] sm:min-h-[610px] lg:min-h-[650px] flex items-end">
+        <img
+          src="/images/hero_halong_bay_1797678500672.jpg"
+          alt="Golden hour panoramic view of Ha Long Bay limestone karsts and a wooden cruise vessel"
+          referrerpolicy="no-referrer"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-t from-[#0B1714]/92 via-[#0B1714]/45 to-[#0B1714]/20"
+        ></div>
+
+        <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-8 pt-24 pb-12 sm:pb-16">
+          <div class="max-w-3xl">
+            <p class="text-xs sm:text-sm font-medium text-[#CBE3DC] tracking-wide">
+              7 Days / 6 Nights · Hanoi &amp; Da Nang · Boutique Hotels &amp; Domestic Flight Included
+            </p>
+
+            <h1
+              class="mt-3 font-display font-semibold tracking-tight text-white leading-[1.08] [text-wrap:balance]"
+              style="font-size: clamp(2.35rem, 4.4vw, 3.85rem);"
+            >
+              Hanoi to Da Nang, paced for wonder.
+            </h1>
+
+            <p class="mt-4 text-base sm:text-lg text-[#DCE8E4] leading-relaxed max-w-2xl">
+              Three northern days across Hanoi, Ha Long Bay, and Ninh Binh. Three coastal days
+              spanning Ba Na Hills, lantern-lit Hoi An, and My Khe Beach—priced transparently at{' '}
+              <span class="font-semibold text-white tabular-nums">₹79,000</span> per person or{' '}
+              <span class="font-semibold text-white tabular-nums">₹99,000</span> for a couple.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-5">
+              <a
+                href="#book"
+                class="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Reserve With Instant Confirmation
+              </a>
+
+              <a
+                href="/albums"
+                class="inline-flex items-center gap-2 py-2 text-sm font-semibold text-white/95 hover:text-white border-b border-white/40 hover:border-white transition-colors whitespace-nowrap"
+              >
+                Explore Destination Albums
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* 4-Column Trip Facts Strip — Full-Width Below Hero Split */}
+    <div class="border-t border-white/10 bg-[#11221E]">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div>
+          <p class="text-xs text-[#9BB3AC]">Total Duration</p>
+          <p class="mt-1 font-display text-xl font-semibold text-white tabular-nums">
+            7 Days · 6 Nights
+          </p>
+          <p class="mt-0.5 text-xs text-[#8FA49D]">HAN to DAD flight included</p>
+        </div>
+        <div>
+          <p class="text-xs text-[#9BB3AC]">Northern Leg</p>
+          <p class="mt-1 font-display text-xl font-semibold text-white">Hanoi · 3 Days</p>
+          <p class="mt-0.5 text-xs text-[#8FA49D]">Old Quarter · Ha Long · Ninh Binh</p>
+        </div>
+        <div>
+          <p class="text-xs text-[#9BB3AC]">Central Coast Leg</p>
+          <p class="mt-1 font-display text-xl font-semibold text-white">Da Nang · 3 Days</p>
+          <p class="mt-0.5 text-xs text-[#8FA49D]">Ba Na Hills · Hoi An · My Khe Beach</p>
+        </div>
+        <div>
+          <p class="text-xs text-[#9BB3AC]">Couple &amp; Solo Pricing</p>
+          <p class="mt-1 font-display text-xl font-semibold text-[#9CE3CE] tabular-nums">
+            ₹99,000 Couple
+          </p>
+          <p class="mt-0.5 text-xs text-[#8FA49D] tabular-nums">₹79,000 Solo · Instant Hold</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Section 2: Interactive 7-Day Itinerary Display */}
+  <section id="itinerary" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
+    <ItineraryExplorer client:load days={itineraryDays} />
+
+    <div class="mt-10 pt-8 border-t border-[#DCE2DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p class="text-sm text-[#4E5E58]">
+        Want the complete long-form day notes, travel timings, and packing tips?
+      </p>
+      <a
+        href="/itinerary"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#0D6E5B] hover:text-[#095445] whitespace-nowrap transition-colors"
+      >
+        Read Full 7-Day Editorial Guide &rarr;
+      </a>
+    </div>
+  </section>
+
+  {/* Section 3: Destination Photo Albums (Astro Content Collection Showcase) */}
+  <section id="albums" class="bg-white border-y border-[#DCE2DF]">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E6ECE9]">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold text-[#0D6E5B]">
+            Visual Chapters · Curated Destination Albums
+          </p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#11221E] [text-wrap:balance]">
+            Preview every landscape before you pack.
+          </h2>
+          <p class="mt-3 text-base text-[#4E5E58] leading-relaxed">
+            Browse four dedicated photo albums organized along the exact Hanoi and Da Nang route,
+            complete with lighting notes, locations, and full-screen lightbox inspection.
+          </p>
+        </div>
+
+        <a
+          href="/albums"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#11221E] border border-[#DCE2DF] hover:border-[#11221E] rounded-lg transition-colors whitespace-nowrap self-start md:self-auto"
+        >
+          View All {albums.length} Albums
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+        {
+          albums.map((album, index) => {
+            const spanClass =
+              index === 0 || index === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article class={`${spanClass} group flex flex-col`}>
+                <a
+                  href={`/albums/${album.slug}`}
+                  class="block relative aspect-[16/10] rounded-xl overflow-hidden bg-[#E5EBE8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E5B]"
+                >
+                  <img
+                    src={album.coverImage}
+                    alt={album.coverAlt}
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </a>
+                <div class="mt-4 flex flex-col flex-1 justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4E5E58]">
+                      <span class="font-semibold text-[#0D6E5B]">{album.regionLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{album.daysCovered}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="tabular-nums">{album.photoCount} photographs</span>
+                    </div>
+                    <h3 class="mt-1.5 font-display text-2xl font-semibold text-[#11221E]">
+                      <a
+                        href={`/albums/${album.slug}`}
+                        class="hover:text-[#0D6E5B] transition-colors"
+                      >
+                        {album.title}
+                      </a>
+                    </h3>
+                    <p class="mt-1.5 text-sm text-[#4E5E58] leading-relaxed">
+                      {album.subtitle}
+                    </p>
+                  </div>
+
+                  <div class="mt-3">
+                    <a
+                      href={`/albums/${album.slug}`}
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-[#0D6E5B] hover:text-[#095445] transition-colors"
+                    >
+                      Open Album &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Section 4: Transparent Pricing, Inclusions & Attributable Social Proof */}
+  <section id="pricing" class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold text-[#0D6E5B]">Simple, All-Inclusive Rates</p>
+      <h2 class="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#11221E] [text-wrap:balance]">
+        Two transparent packages. Zero hidden surcharges.
+      </h2>
+      <p class="mt-3 text-base text-[#4E5E58] leading-relaxed">
+        Every booking covers six nights of 4-star boutique hospitality, your Hanoi-to-Da Nang
+        flight, guided excursions, and private airport transfers.
+      </p>
+    </div>
+
+    {/* Side-by-Side Pricing Cards */}
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      {/* Couple Escape — Focal Anchor */}
+      <div class="lg:col-span-7 bg-[#11221E] text-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9CE3CE]">
+            <span class="font-semibold">Couple Escape</span>
+            <span>{couplePkg.savingsNote}</span>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="font-display text-4xl sm:text-5xl font-semibold text-white tabular-nums">
+              {formatINR(couplePkg.price)}
+            </span>
+            <span class="text-sm text-[#A8BBB5]">{couplePkg.unitLabel}</span>
+          </div>
+          <p class="mt-2 text-sm text-[#9CE3CE] font-medium tabular-nums">
+            {couplePkg.perPersonNote}
+          </p>
+          <p class="mt-3 text-sm text-[#C7D7D2] leading-relaxed max-w-xl">
+            {couplePkg.tagline}
+          </p>
+
+          <ul class="mt-7 pt-6 border-t border-white/15 space-y-3 text-sm text-[#E2ECE9]">
+            {
+              couplePkg.highlights.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="text-[#9CE3CE] font-semibold mt-0.5" aria-hidden="true">
+                    &mdash;
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <button
+            type="button"
+            data-select-package="couple"
+            class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Select Couple Package — ₹99,000
+          </button>
+          <span class="text-xs text-[#9BB3AC]">Instant hold · No card needed today</span>
+        </div>
+      </div>
+
+      {/* Solo Explorer */}
+      <div class="lg:col-span-5 bg-white border border-[#DCE2DF] rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs text-[#4E5E58]">
+            <span class="font-semibold text-[#0D6E5B]">Solo Explorer</span>
+            <span>Private Single Room</span>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="font-display text-4xl sm:text-5xl font-semibold text-[#11221E] tabular-nums">
+              {formatINR(soloPkg.price)}
+            </span>
+            <span class="text-sm text-[#4E5E58]">{soloPkg.unitLabel}</span>
+          </div>
+          <p class="mt-2 text-sm text-[#4E5E58]">{soloPkg.perPersonNote}</p>
+          <p class="mt-3 text-sm text-[#4E5E58] leading-relaxed">{soloPkg.tagline}</p>
+
+          <ul class="mt-7 pt-6 border-t border-[#E6ECE9] space-y-3 text-sm text-[#2F3E39]">
+            {
+              soloPkg.highlights.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="text-[#0D6E5B] font-semibold mt-0.5" aria-hidden="true">
+                    &mdash;
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#E6ECE9]">
+          <button
+            type="button"
+            data-select-package="solo"
+            class="w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#11221E] bg-[#EEF1F0] hover:bg-[#E1E7E5] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Select Solo Package — ₹79,000
+          </button>
+        </div>
+      </div>
+    </div>
+
+    {/* What's Included Breakdown */}
+    <div id="inclusions" class="mt-20 pt-14 border-t border-[#DCE2DF]">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold text-[#0D6E5B]">Package Inclusions</p>
+        <h3 class="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#11221E]">
+          Everything coordinated from Noi Bai arrival to Da Nang departure.
+        </h3>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+        {
+          INCLUSION_GROUPS.map((group) => (
+            <div class="pt-6 border-t border-[#DCE2DF]">
+              <h4 class="font-display text-xl font-semibold text-[#11221E]">
+                <span class="text-[#0D6E5B] tabular-nums mr-2">{group.number}</span>
+                {group.title}
+              </h4>
+              <ul class="mt-4 space-y-2.5 text-sm text-[#4E5E58] leading-relaxed">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* Attributable Traveler Proof Adjacent to Pricing Claims */}
+    <div class="mt-16 pt-12 border-t border-[#DCE2DF] grid grid-cols-1 md:grid-cols-2 gap-8">
+      {
+        TRAVELER_REVIEWS.map((review) => (
+          <blockquote class="bg-white border border-[#DCE2DF] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <p class="text-[15px] text-[#11221E] leading-relaxed">"{review.quote}"</p>
+            <footer class="mt-6 pt-5 border-t border-[#E6ECE9]">
+              <p class="text-sm font-semibold text-[#11221E]">{review.name}</p>
+              <p class="mt-0.5 text-xs text-[#4E5E58]">{review.meta}</p>
+              <p class="mt-2 text-xs font-medium text-[#0D6E5B] tabular-nums">{review.outcome}</p>
+            </footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Section 5: Phone-First Booking Form & Instant Confirmation */}
+  <section id="book" class="bg-[#EEF1F0] border-t border-[#DCE2DF]">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <BookingForm client:load />
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-select-package]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const packageId = button.dataset.selectPackage;
+        if (packageId === 'solo' || packageId === 'couple') {
+          window.dispatchEvent(
+            new CustomEvent('vela:select-package', { detail: { packageId } })
+          );
+          const bookEl = document.getElementById('book');
+          if (bookEl) {
+            bookEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</BaseLayout>

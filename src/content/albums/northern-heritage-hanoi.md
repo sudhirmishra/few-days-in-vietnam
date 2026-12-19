@@ -1,0 +1,40 @@
+---
+order: 1
+title: "Hanoi & The Old Quarter"
+subtitle: "Morning light through banyan canopies, colonial ochre shophouses, and unhurried street cafés along Hoan Kiem Lake."
+region: "hanoi"
+regionLabel: "Northern Vietnam"
+daysCovered: "Day 01 & Day 03"
+location: "Hanoi · Hoan Kiem · Ninh Binh"
+cameraNotes: "35mm Documentary Series · Natural Morning Light"
+coverImage: "/images/hanoi_old_quarter_1797678502015.jpg"
+coverAlt: "Tree-lined street in Hanoi Old Quarter with yellow French-colonial buildings and sidewalk cafés"
+photos:
+  - id: "hanoi-banyan-street"
+    src: "/images/hanoi_old_quarter_1797678502015.jpg"
+    alt: "Morning cyclists and wooden café stools beneath banyan branches beside Hoan Kiem Lake in Hanoi"
+    title: "Banyan Light on Hang Dao"
+    caption: "Before midday traffic gathers, Hanoi's oldest streets belong to cyclists, newspaper readers, and low timber café tables steeped in roasted robusta."
+    location: "Hoan Kiem District, Hanoi"
+    timeOfDay: "07:15 AM · Soft Morning Sun"
+    dayLabel: "Day 01"
+    featured: true
+  - id: "ninh-binh-overview"
+    src: "/images/ninh_binh_valley_1797678503724.jpg"
+    alt: "Winding emerald river cutting through terraced rice paddies and towering limestone hills in Ninh Binh"
+    title: "South to the Limestone Valleys"
+    caption: "Ninety minutes beyond Hanoi's boulevards, urban brick gives way to dramatic karst walls and hand-rowed river channels across Ninh Binh."
+    location: "Hang Mua Overlook, Ninh Binh"
+    timeOfDay: "04:40 PM · Late Afternoon Mist"
+    dayLabel: "Day 03"
+  - id: "halong-horizon"
+    src: "/images/hero_halong_bay_1797678500672.jpg"
+    alt: "Wooden junk boat crossing golden mirrored waters surrounded by limestone peaks in Ha Long Bay"
+    title: "Gateway to the Gulf of Tonkin"
+    caption: "From Hanoi's northern ring road, the expressway leads straight to Tuan Chau Marina where traditional timber cruisers depart into open jade water."
+    location: "Ha Long Bay, Quang Ninh"
+    timeOfDay: "05:30 PM · Golden Hour"
+    dayLabel: "Day 02"
+---
+
+Hanoi reveals its texture in quiet intervals: green wooden shutters opening onto wrought-iron balconies, brass espresso filters dripping over condensed milk, and the stillness along Hoan Kiem Lake just after dawn. This album pairs our opening walk through the capital's 36 guild streets with the sweeping karst countryside just south of the Red River Delta.

@@ -1,0 +1,81 @@
+---
+interface Props {
+  activePath?: '/' | '/itinerary' | '/albums';
+}
+
+const { activePath = '/' } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Overview', key: '/' },
+  { href: '/itinerary', label: 'Itinerary', key: '/itinerary' },
+  { href: '/albums', label: 'Albums', key: '/albums' },
+  { href: '/#pricing', label: 'Pricing', key: '/#pricing' },
+];
+---
+
+<header class="sticky top-0 z-40 bg-[#F8F9F8]/95 backdrop-blur-md border-b border-[#DCE2DF]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+    {/* Zone 1: Single text element wordmark */}
+    <a
+      href="/"
+      class="font-display text-xl font-semibold tracking-tight text-[#11221E] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E5B]"
+    >
+      Vela Vietnam
+    </a>
+
+    {/* Zone 2: 4 concise single-line text navigation links */}
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#4E5E58]">
+      {
+        navLinks.map((link) => {
+          const isActive = activePath === link.key;
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                'py-1 transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E5B]',
+                isActive
+                  ? 'text-[#11221E] border-[#0D6E5B]'
+                  : 'border-transparent hover:text-[#11221E] hover:border-[#DCE2DF]',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    {/* Zone 3: 1 primary action */}
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href="/#book"
+        class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#095445] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E5B]"
+      >
+        Reserve Spot
+      </a>
+    </div>
+  </div>
+
+  {/* Compact mobile navigation row only on small viewports — stays well under 15% viewport cap */}
+  <nav
+    aria-label="Mobile navigation"
+    class="md:hidden border-t border-[#DCE2DF]/70 bg-[#F8F9F8] px-5 py-2 flex items-center justify-between gap-4 overflow-x-auto text-xs font-medium text-[#4E5E58]"
+  >
+    {
+      navLinks.map((link) => {
+        const isActive = activePath === link.key;
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'py-1 whitespace-nowrap shrink-0 transition-colors',
+              isActive ? 'text-[#0D6E5B] font-semibold' : 'hover:text-[#11221E]',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })
+    }
+  </nav>
+</header>

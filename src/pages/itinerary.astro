@@ -1,0 +1,189 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const rawDays = (await getCollection('itinerary')).sort(
+  (a, b) => a.data.day - b.data.day
+);
+
+const renderedDays = await Promise.all(
+  rawDays.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  })
+);
+---
+
+<BaseLayout
+  activePath="/itinerary"
+  title="7-Day Vietnam Itinerary — Hanoi & Da Nang · Vela Vietnam"
+  description="Complete 7-day travel itinerary covering Hanoi (Old Quarter, Ha Long Bay, Ninh Binh) and Da Nang (Ba Na Hills, Hoi An, My Khe Beach) at ₹79,000 solo or ₹99,000 couple."
+>
+  <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
+    {/* Editorial Header */}
+    <header class="pb-12 border-b border-[#DCE2DF] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8">
+        <p class="text-xs font-semibold text-[#0D6E5B]">
+          Complete Editorial Route · Hanoi (3 Days) + Da Nang (3 Days) + Departure
+        </p>
+        <h1
+          class="mt-2.5 font-display font-semibold tracking-tight text-[#11221E] leading-[1.08] [text-wrap:balance]"
+          style="font-size: clamp(2.25rem, 4vw, 3.5rem);"
+        >
+          The 7-Day Vietnam Itinerary
+        </h1>
+        <p class="mt-4 text-base text-[#4E5E58] leading-relaxed max-w-2xl">
+          Every hotel night, domestic flight connection, meal, and guided excursion documented from
+          arrival in Hanoi to departure from Da Nang.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="text-xs text-[#4E5E58] tabular-nums">
+          Solo ₹79,000 · Couple ₹99,000
+        </p>
+        <div class="mt-3 flex lg:justify-end gap-3">
+          <a
+            href="/#book"
+            class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#095445] rounded-lg transition-colors whitespace-nowrap"
+          >
+            Reserve Dates
+          </a>
+          <a
+            href="/albums"
+            class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-[#11221E] border border-[#DCE2DF] hover:border-[#11221E] rounded-lg transition-colors whitespace-nowrap"
+          >
+            Photo Albums
+          </a>
+        </div>
+      </div>
+    </header>
+
+    {/* Quick Day Jump Index */}
+    <nav
+      aria-label="Jump to day"
+      class="py-5 border-b border-[#DCE2DF] flex items-center gap-6 overflow-x-auto text-xs font-medium text-[#4E5E58]"
+    >
+      {
+        renderedDays.map(({ entry }) => (
+          <a
+            href={`#day-${entry.data.dayCode}`}
+            class="hover:text-[#0D6E5B] transition-colors whitespace-nowrap shrink-0 tabular-nums"
+          >
+            Day {entry.data.dayCode} · {entry.data.location.split(',')[0]}
+          </a>
+        ))
+      }
+    </nav>
+
+    {/* Full Markdown Day Entries */}
+    <div class="divide-y divide-[#DCE2DF]">
+      {
+        renderedDays.map(({ entry, Content }) => (
+          <article
+            id={`day-${entry.data.dayCode}`}
+            class="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start scroll-mt-24"
+          >
+            <div class="lg:col-span-5">
+              {entry.data.coverImage ? (
+                <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#E5EBE8]">
+                  <img
+                    src={entry.data.coverImage}
+                    alt={entry.data.coverAlt || entry.data.title}
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div class="rounded-xl bg-[#11221E] text-white p-8">
+                  <p class="text-xs text-[#9CE3CE] tabular-nums">Day {entry.data.dayCode}</p>
+                  <p class="mt-2 font-display text-2xl font-semibold">Da Nang Airport Transfer</p>
+                  <p class="mt-2 text-sm text-[#B8CBC5] leading-relaxed">
+                    Private chauffeur pickup from your beachfront resort timed directly to your
+                    return flight.
+                  </p>
+                </div>
+              )}
+
+              <dl class="mt-5 grid grid-cols-1 gap-3 text-xs text-[#4E5E58] bg-white border border-[#DCE2DF] rounded-xl p-5">
+                <div class="flex justify-between gap-4">
+                  <dt class="font-semibold text-[#11221E]">Meals</dt>
+                  <dd class="text-right">{entry.data.meals}</dd>
+                </div>
+                <div class="flex justify-between gap-4 pt-3 border-t border-[#E6ECE9]">
+                  <dt class="font-semibold text-[#11221E]">Transfers</dt>
+                  <dd class="text-right">{entry.data.transfer}</dd>
+                </div>
+                <div class="flex justify-between gap-4 pt-3 border-t border-[#E6ECE9]">
+                  <dt class="font-semibold text-[#11221E]">Stay</dt>
+                  <dd class="text-right">{entry.data.stay}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#4E5E58]">
+                <span class="font-semibold text-[#0D6E5B] tabular-nums">
+                  Day {entry.data.dayCode}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>{entry.data.regionLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span>{entry.data.location}</span>
+              </div>
+
+              <h2 class="mt-2.5 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#11221E]">
+                {entry.data.title}
+              </h2>
+
+              <div class="mt-4 text-[15px] text-[#35443F] leading-relaxed space-y-3">
+                <Content />
+              </div>
+
+              <dl class="mt-7 pt-6 border-t border-[#DCE2DF] space-y-4">
+                {entry.data.schedule.map((slot) => (
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-sm">
+                    <dt class="sm:col-span-3 font-semibold text-[#11221E]">{slot.time}</dt>
+                    <dd class="sm:col-span-9 text-[#4E5E58] leading-relaxed">{slot.activity}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              {entry.data.albumSlug && (
+                <div class="mt-6 pt-5 border-t border-[#E6ECE9]">
+                  <a
+                    href={`/albums/${entry.data.albumSlug}`}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D6E5B] hover:text-[#095445] transition-colors"
+                  >
+                    Inspect Photographs From This Region &rarr;
+                  </a>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    {/* Bottom Booking CTA */}
+    <div class="mt-10 rounded-2xl bg-[#11221E] text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <p class="text-xs font-semibold text-[#9CE3CE]">Ready to lock your dates?</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-semibold">
+          ₹79,000 per person · ₹99,000 per couple
+        </h2>
+        <p class="mt-2 text-sm text-[#B8CBC5]">
+          Reserve with just your phone number for instant booking confirmation and zero advance
+          payment today.
+        </p>
+      </div>
+      <a
+        href="/#book"
+        class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors whitespace-nowrap shrink-0"
+      >
+        Book Now &amp; Get Instant Confirmation
+      </a>
+    </div>
+  </section>
+</BaseLayout>

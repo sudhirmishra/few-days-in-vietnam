@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AlbumsGrid from '../../components/AlbumsGrid';
+
+const rawAlbums = await getCollection('albums');
+const albums = rawAlbums
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    slug: entry.id,
+    photoCount: entry.data.photos.length,
+    ...entry.data,
+  }));
+
+const totalFrames = albums.reduce((sum, album) => sum + album.photoCount, 0);
+---
+
+<BaseLayout
+  activePath="/albums"
+  title="Destination Photo Albums — Vela Vietnam"
+  description="Browse curated photo albums from Hanoi, Ha Long Bay, Ninh Binh, Ba Na Hills, Hoi An, and My Khe Beach along our 7-day Vietnam itinerary."
+>
+  <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
+    <div class="max-w-3xl pb-10">
+      <p class="text-xs font-semibold text-[#0D6E5B]">
+        Astro Content Engine · {albums.length} Albums · {totalFrames} Curated Frames
+      </p>
+      <h1
+        class="mt-2.5 font-display font-semibold tracking-tight text-[#11221E] leading-[1.1] [text-wrap:balance]"
+        style="font-size: clamp(2.25rem, 4vw, 3.4rem);"
+      >
+        Vietnam Destination Albums
+      </h1>
+      <p class="mt-4 text-base text-[#4E5E58] leading-relaxed">
+        Every chapter of our 7-day Hanoi and Da Nang route photographed across morning street
+        light, golden-hour karsts, misty highland bridges, and lantern-lit canals.
+      </p>
+    </div>
+
+    <AlbumsGrid client:load albums={albums} />
+
+    {/* Quiet Conversion Band */}
+    <div class="mt-16 rounded-2xl bg-[#11221E] text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <p class="text-xs font-semibold text-[#9CE3CE]">7-Day Hanoi &amp; Da Nang Journey</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-semibold text-white">
+          Step inside these frames for ₹79,000 solo or ₹99,000 per couple.
+        </h2>
+        <p class="mt-2 text-sm text-[#B8CBC5]">
+          Leave your phone number for instant booking confirmation and a personalized 15-minute
+          callback.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <a
+          href="/#book"
+          class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors whitespace-nowrap"
+        >
+          Reserve Your Spot
+        </a>
+        <a
+          href="/itinerary"
+          class="inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-[#DCE5E2] border border-white/20 hover:border-white/50 rounded-xl transition-colors whitespace-nowrap"
+        >
+          View 7-Day Itinerary
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
