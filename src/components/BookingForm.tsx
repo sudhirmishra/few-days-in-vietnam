@@ -9,7 +9,7 @@ import {
   Plus,
   RotateCcw,
 } from 'lucide-react';
-import { formatINR, TRIP_PACKAGES, type PackageId } from '../data/tripConfig';
+import { formatINRRange, TRIP_PACKAGES, type PackageId } from '../data/tripConfig';
 
 interface ConfirmedBooking {
   referenceId: string;
@@ -17,7 +17,8 @@ interface ConfirmedBooking {
   packageId: PackageId;
   units: number;
   travelerCount: number;
-  totalAmount: number;
+  totalMinAmount: number;
+  totalMaxAmount: number;
   fullName: string;
   countryCode: string;
   phoneNumber: string;
@@ -68,9 +69,17 @@ export default function BookingForm() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as ConfirmedBooking;
+        const parsed = JSON.parse(saved) as ConfirmedBooking & { totalAmount?: number };
         if (parsed && parsed.referenceId) {
-          setConfirmation(parsed);
+          if (typeof parsed.totalMinAmount === 'number' && typeof parsed.totalMaxAmount === 'number') {
+            setConfirmation(parsed);
+          } else if (typeof parsed.totalAmount === 'number') {
+            setConfirmation({
+              ...parsed,
+              totalMinAmount: parsed.totalAmount,
+              totalMaxAmount: parsed.totalAmount,
+            });
+          }
         }
       }
     } catch {
@@ -99,7 +108,9 @@ export default function BookingForm() {
 
   const selectedPackage = TRIP_PACKAGES[packageId];
   const travelerCount = packageId === 'couple' ? units * 2 : units;
-  const totalAmount = selectedPackage.price * units;
+  const totalMinAmount = selectedPackage.minPrice * units;
+  const totalMaxAmount = selectedPackage.maxPrice * units;
+  const formattedTotalRange = formatINRRange(totalMinAmount, totalMaxAmount);
 
   const validateAndSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -135,7 +146,8 @@ export default function BookingForm() {
       packageId,
       units,
       travelerCount,
-      totalAmount,
+      totalMinAmount,
+      totalMaxAmount,
       fullName: trimmedName,
       countryCode,
       phoneNumber: phoneNumber.trim(),
@@ -180,9 +192,9 @@ export default function BookingForm() {
       'TRIP & PACKAGE SUMMARY',
       `Route             : 7 Days / 6 Nights — Hanoi (3D) & Da Nang (3D) + Departure`,
       `Highlights        : Hanoi · Ha Long Bay · Ninh Binh -> Ba Na Hills · Hoi An · My Khe Beach`,
-      `Selected Package  : ${pkg.name} (${formatINR(pkg.price)} ${pkg.unitLabel})`,
+      `Selected Package  : ${pkg.name} (${formatINRRange(pkg.minPrice, pkg.maxPrice)} ${pkg.unitLabel})`,
       `Quantity          : ${confirmation.units} ${confirmation.packageId === 'couple' ? 'couple(s)' : 'traveler(s)'} (${confirmation.travelerCount} guests total)`,
-      `Total Trip Cost   : ${formatINR(confirmation.totalAmount)}`,
+      `Estimated Cost    : ${formatINRRange(confirmation.totalMinAmount, confirmation.totalMaxAmount)}`,
       confirmation.notes ? `Notes             : ${confirmation.notes}` : '',
       '',
       'NEXT STEP',
@@ -220,7 +232,7 @@ export default function BookingForm() {
           Leave your phone number for instant confirmation.
         </h2>
         <p className="mt-3 text-base text-[#4E5E58] leading-relaxed">
-          Lock in the ₹79,000 solo rate or ₹99,000 couple rate right now. You will receive an
+          Lock in the ₹99,000–₹1,10,000 solo range or ₹1,30,000–₹1,50,000 couple range right now. You will receive an
           instant digital booking reference on screen, followed by a brief confirmation call from
           our Vietnam planner within 15 minutes.
         </p>
@@ -248,12 +260,12 @@ export default function BookingForm() {
           <div className="flex items-baseline justify-between gap-4 pt-4 border-t border-[#DCE2DF]">
             <span className="text-sm font-semibold text-[#11221E]">Estimated Total</span>
             <span className="font-display text-2xl font-semibold text-[#0D6E5B] tabular-nums">
-              {formatINR(totalAmount)}
+              {formattedTotalRange}
             </span>
           </div>
           {packageId === 'couple' && (
             <p className="text-xs text-[#0D6E5B] font-medium tabular-nums">
-              Includes ₹59,000 couple savings per pair · ₹49,500 per person
+              Includes ₹68,000–₹70,000 couple savings per pair · ₹65,000–₹75,000 per person
             </p>
           )}
         </div>
@@ -353,9 +365,9 @@ export default function BookingForm() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#4E5E58]">Locked Package Total</dt>
+                <dt className="text-xs text-[#4E5E58]">Estimated Package Total</dt>
                 <dd className="mt-1 font-display text-xl font-semibold text-[#0D6E5B] tabular-nums">
-                  {formatINR(confirmation.totalAmount)}
+                  {formatINRRange(confirmation.totalMinAmount, confirmation.totalMaxAmount)}
                 </dd>
               </div>
             </dl>
@@ -428,12 +440,12 @@ export default function BookingForm() {
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="text-sm font-semibold text-[#11221E]">{pkg.name}</span>
                         <span className="font-display text-lg font-semibold text-[#0D6E5B] tabular-nums">
-                          {formatINR(pkg.price)}
+                          {formatINRRange(pkg.minPrice, pkg.maxPrice)}
                         </span>
                       </div>
                       <p className="mt-1 text-xs text-[#4E5E58] tabular-nums">
                         {pkg.unitLabel}
-                        {id === 'couple' ? ' · ₹49,500 / guest' : ' · Private room'}
+                        {id === 'couple' ? ' · ₹65,000–₹75,000 / guest' : ' · Private room'}
                       </p>
                     </button>
                   );
@@ -553,7 +565,7 @@ export default function BookingForm() {
                 </p>
                 <p className="text-xs text-[#4E5E58] mt-0.5 tabular-nums">
                   {travelerCount} {travelerCount === 1 ? 'guest' : 'guests'} total ·{' '}
-                  {formatINR(totalAmount)}
+                  {formattedTotalRange}
                 </p>
               </div>
 
@@ -606,7 +618,7 @@ export default function BookingForm() {
                 type="submit"
                 className="w-full py-3.5 px-6 text-sm sm:text-base font-semibold text-white bg-[#0D6E5B] hover:bg-[#095445] rounded-xl transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E5B]"
               >
-                Confirm Booking &amp; Request Callback — {formatINR(totalAmount)}
+                Confirm Booking &amp; Request Callback — {formattedTotalRange}
               </button>
               <p className="mt-3 text-xs text-center text-[#4E5E58]">
                 Instant booking reference on submit · Free date changes up to 21 days before travel.

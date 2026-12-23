@@ -4,7 +4,8 @@ export interface PackageOption {
   id: PackageId;
   name: string;
   tagline: string;
-  price: number;
+  minPrice: number;
+  maxPrice: number;
   unitLabel: string;
   perPersonNote: string;
   savingsNote?: string;
@@ -16,7 +17,8 @@ export const TRIP_PACKAGES: Record<PackageId, PackageOption> = {
     id: 'solo',
     name: 'Solo Explorer',
     tagline: 'Private room throughout Hanoi and Da Nang with full guided access.',
-    price: 79000,
+    minPrice: 99000,
+    maxPrice: 110000,
     unitLabel: 'per person',
     perPersonNote: 'Single-occupancy 4-star boutique rooms',
     highlights: [
@@ -30,9 +32,10 @@ export const TRIP_PACKAGES: Record<PackageId, PackageOption> = {
     id: 'couple',
     name: 'Couple Escape',
     tagline: 'Built for two — shared boutique suites, private transfers, and maximum savings.',
-    price: 99000,
+    minPrice: 130000,
+    maxPrice: 150000,
     unitLabel: 'for 2 travelers',
-    perPersonNote: '₹49,500 per person · Save ₹59,000 vs two solo bookings',
+    perPersonNote: '₹65,000–₹75,000 per person · Save ₹68,000–₹70,000 vs two solo bookings',
     savingsNote: 'Most popular · Best value for pairs',
     highlights: [
       '6 nights in king-bed boutique suites across Hanoi & My Khe Beach',
@@ -103,7 +106,7 @@ export const TRAVELER_REVIEWS: TravelerReview[] = [
       'We were worried seven days across North and Central Vietnam would feel rushed. Having the Hanoi–Da Nang flight, Ha Long Bay expressway van, and My Khe beach rest day built in made every transition effortless.',
     name: 'Ananya & Rohan Mehta',
     meta: 'Couple Escape · Bengaluru · Traveled October 2026',
-    outcome: 'Booked at ₹99,000 total — saved ₹59,000 compared to planning solo tiers.',
+    outcome: 'Estimated at ₹1,30,000–₹1,50,000 total — saved up to ₹70,000 compared to planning solo tiers.',
   },
   {
     quote:
@@ -116,4 +119,8 @@ export const TRAVELER_REVIEWS: TravelerReview[] = [
 
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
+}
+
+export function formatINRRange(min: number, max: number): string {
+  return `${formatINR(min)} – ${formatINR(max)}`;
 }

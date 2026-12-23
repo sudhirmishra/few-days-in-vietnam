@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ItineraryExplorer from '../components/ItineraryExplorer';
 import BookingForm from '../components/BookingForm';
 import {
-  formatINR,
+  formatINRRange,
   INCLUSION_GROUPS,
   TRAVELER_REVIEWS,
   TRIP_PACKAGES,
@@ -35,7 +35,7 @@ const couplePkg = TRIP_PACKAGES.couple;
 <BaseLayout
   activePath="/"
   title="Velari Vietnam — 7-Day Hanoi & Da Nang Journey"
-  description="7-day curated Vietnam trip covering Hanoi (3 days: City, Ha Long Bay, Ninh Binh) and Da Nang (3 days: Ba Na Hills, Hoi An, My Khe Beach) at ₹79,000 per person or ₹99,000 per couple."
+  description="7-day curated Vietnam trip covering Hanoi (3 days: City, Ha Long Bay, Ninh Binh) and Da Nang (3 days: Ba Na Hills, Hoi An, My Khe Beach) at ₹99,000–₹1,10,000 per person or ₹1,30,000–₹1,50,000 per couple."
 >
   {/* Hero Section: Full-Bleed Editorial Focal Frame */}
   <section class="bg-[#11221E] text-white">
@@ -68,8 +68,8 @@ const couplePkg = TRIP_PACKAGES.couple;
             <p class="mt-4 text-base sm:text-lg text-[#DCE8E4] leading-relaxed max-w-2xl">
               Three northern days across Hanoi, Ha Long Bay, and Ninh Binh. Three coastal days
               spanning Ba Na Hills, lantern-lit Hoi An, and My Khe Beach—priced transparently at{' '}
-              <span class="font-semibold text-white tabular-nums">₹79,000</span> per person or{' '}
-              <span class="font-semibold text-white tabular-nums">₹99,000</span> for a couple.
+              <span class="font-semibold text-white tabular-nums">₹99,000–₹1,10,000</span> per person or{' '}
+              <span class="font-semibold text-white tabular-nums">₹1,30,000–₹1,50,000</span> for a couple.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-5">
@@ -115,9 +115,9 @@ const couplePkg = TRIP_PACKAGES.couple;
         <div>
           <p class="text-xs text-[#9BB3AC]">Couple &amp; Solo Pricing</p>
           <p class="mt-1 font-display text-xl font-semibold text-[#9CE3CE] tabular-nums">
-            ₹99,000 Couple
+            ₹130k–₹150k Couple
           </p>
-          <p class="mt-0.5 text-xs text-[#8FA49D] tabular-nums">₹79,000 Solo · Instant Hold</p>
+          <p class="mt-0.5 text-xs text-[#8FA49D] tabular-nums">₹99k–₹110k Solo · Instant Hold</p>
         </div>
       </div>
     </div>
@@ -248,7 +248,7 @@ const couplePkg = TRIP_PACKAGES.couple;
 
           <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span class="font-display text-4xl sm:text-5xl font-semibold text-white tabular-nums">
-              {formatINR(couplePkg.price)}
+              {formatINRRange(couplePkg.minPrice, couplePkg.maxPrice)}
             </span>
             <span class="text-sm text-[#A8BBB5]">{couplePkg.unitLabel}</span>
           </div>
@@ -279,7 +279,7 @@ const couplePkg = TRIP_PACKAGES.couple;
             data-select-package="couple"
             class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-[#0D6E5B] hover:bg-[#0A5949] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
           >
-            Select Couple Package — ₹99,000
+            Select Couple Package — ₹130k–₹150k
           </button>
           <span class="text-xs text-[#9BB3AC]">Instant hold · No card needed today</span>
         </div>
@@ -295,7 +295,7 @@ const couplePkg = TRIP_PACKAGES.couple;
 
           <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span class="font-display text-4xl sm:text-5xl font-semibold text-[#11221E] tabular-nums">
-              {formatINR(soloPkg.price)}
+              {formatINRRange(soloPkg.minPrice, soloPkg.maxPrice)}
             </span>
             <span class="text-sm text-[#4E5E58]">{soloPkg.unitLabel}</span>
           </div>
@@ -322,7 +322,7 @@ const couplePkg = TRIP_PACKAGES.couple;
             data-select-package="solo"
             class="w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#11221E] bg-[#EEF1F0] hover:bg-[#E1E7E5] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
           >
-            Select Solo Package — ₹79,000
+            Select Solo Package — ₹99k–₹110k
           </button>
         </div>
       </div>
